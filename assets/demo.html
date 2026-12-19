@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI heaven demo</title>
+<link rel="stylesheet" href="ui-heaven.css">
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; background: #f6f6f4; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 1100px; }
+  .card { background: #fff; border: 1px solid #e3e3e0; border-radius: 12px; padding: 14px; }
+  .stage { height: 130px; display: flex; align-items: center; justify-content: center; position: relative; background: #f1f1ef; border-radius: 8px; }
+  h2 { font-size: 15px; font-weight: 500; margin: 10px 0 0; }
+  p { margin: 2px 0 0; font-size: 13px; color: #666; }
+  button { font: inherit; font-size: 14px; height: 38px; padding: 0 16px; border-radius: 8px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  .pills { background: #fff; border: 1px solid #ddd; border-radius: 999px; padding: 3px; }
+  .pills button { border: 0; background: none; border-radius: 999px; height: 30px; padding: 0 12px; font-size: 13px; }
+  .menu { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 4px; min-width: 130px; }
+  .menu button { display: block; width: 100%; border: 0; text-align: left; height: 30px; }
+  .search { height: 38px; border: 1px solid #ccc; border-radius: 19px; background: #fff; }
+  .search button { border: 0; background: none; width: 38px; padding: 0; }
+  .tile { width: 120px; height: 70px; background: #fff; border: 1px solid #ccc; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card"><div class="stage"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-uh-toggle> Setting</label></div><h2>1 Toggle squash</h2><p>On/off settings</p></div>
+  <div class="card"><div class="stage"><button data-uh-hold="1200" data-uh-done="Locked">Hold to lock</button></div><h2>2 Hold to confirm</h2><p>Lock, delete, close</p></div>
+  <div class="card"><div class="stage"><button data-uh-magnetic>Get started</button></div><h2>3 Magnetic button</h2><p>One big call to action</p></div>
+  <div class="card"><div class="stage"><div class="pills" data-uh-pills><button aria-pressed="true">To do</button><button aria-pressed="false">Done</button><button aria-pressed="false">All</button></div></div><h2>4 Tap pill glide</h2><p>Tabs and filters</p></div>
+  <div class="card"><div class="stage" style="display:block;padding:14px"><div id="sk" data-uh-skeleton data-uh-loading><div class="uh-real"><div>First row</div><div>Second row</div><div>Third row</div></div></div><button id="skr" style="position:absolute;right:8px;bottom:8px;height:26px;font-size:12px">Reload</button></div><h2>5 Skeleton handoff</h2><p>Slow lists and counts</p></div>
+  <div class="card"><div class="stage"><button id="pg" type="button" data-uh-progress data-uh-done="Export ready">Make export</button></div><h2>6 Button to progress</h2><p>Long actions</p></div>
+  <div class="card"><div class="stage" style="align-items:flex-start;padding-top:12px"><button data-uh-menu-for="m1" aria-label="Menu" style="position:absolute;left:12px">&#8943;</button><button data-uh-menu-for="m2" aria-label="Menu" style="position:absolute;right:12px">&#8943;</button>
+    <div id="m1" class="menu" data-uh-menu hidden><button>Open</button><button>Edit</button><button>Remove</button></div>
+    <div id="m2" class="menu" data-uh-menu hidden><button>Open</button><button>Edit</button><button>Remove</button></div></div><h2>7 Origin aware menu</h2><p>Menus and pop-overs</p></div>
+  <div class="card"><div class="stage"><form class="search" data-uh-search data-uh-key="/" onsubmit="return false"><button aria-label="Search">&#9906;</button><input placeholder="Search (press /)" aria-label="Search"></form></div><h2>8 Search expand</h2><p>Top-bar search</p></div>
+  <div class="card"><div class="stage"><div class="tile" data-uh-tilt="drag">Drag me fast</div></div><h2>9 Velocity tilt</h2><p>Draggable cards</p></div>
+  <div class="card"><div class="stage"><button data-uh-heart aria-label="Favourite" style="--uh-heart-size:56px"></button></div><h2>10 Liquid heart</h2><p>Favourite or star</p></div>
+</div>
+<script src="ui-heaven.js"></script>
+<script>
+  var sk = document.getElementById('sk');
+  function load() { sk.setAttribute('data-uh-loading', ''); setTimeout(function () { UIHeaven.handoff(sk); }, 1300); }
+  document.getElementById('skr').onclick = load; load();
+  document.getElementById('pg').onclick = function () { UIHeaven.progress(this, new Promise(function (r) { setTimeout(r, 2200); })); };
+</script>
+</body>
+</html>
